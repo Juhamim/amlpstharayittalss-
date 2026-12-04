@@ -340,7 +340,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               onClick={() => setUnlockedBadgeToast(null)}
               className="clay-btn bg-white px-3 py-1.5 text-xs font-extrabold text-amber-900"
             >
-              OK!
+              {lang === 'ml' ? 'ശരി!' : 'OK!'}
             </button>
           </div>
         </div>

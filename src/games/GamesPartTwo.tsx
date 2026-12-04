@@ -81,7 +81,7 @@ export const TransportSortingGame: React.FC = () => {
                 setSelectedId(v.id);
                 setWrong(false);
               }}
-              className={`rounded-2xl border-2 p-2.5 flex flex-col items-center gap-1 cursor-pointer transition ${
+              className={`rounded-2xl border-2 p-2.5 flex flex-col items-center gap-1.5 cursor-pointer transition ${
                 done
                   ? 'bg-emerald-50 border-emerald-400 opacity-50'
                   : active
@@ -89,9 +89,7 @@ export const TransportSortingGame: React.FC = () => {
                     : 'bg-white border-sky-200 hover:bg-sky-50'
               }`}
             >
-              <div className={active ? 'animate-vehicle-cruise' : ''}>
-                <VehicleSvg id={v.id} className="w-20 h-14" />
-              </div>
+              <VehicleSvg id={v.id} className="w-full h-24" />
               <span className="font-extrabold text-xs text-slate-800">{v.name[lang]}</span>
             </button>
           );
@@ -109,9 +107,6 @@ export const TransportSortingGame: React.FC = () => {
             tabIndex={0}
             className={`clay-card bg-gradient-to-br ${cat.color} text-white p-4 text-center cursor-pointer`}
           >
-            <div className="text-2xl">
-              {cat.id === 'road' ? '🛣️' : cat.id === 'rail' ? '🛤️' : cat.id === 'water' ? '🌊' : '☁️'}
-            </div>
             <div className="font-extrabold text-sm">{cat.label[lang]}</div>
           </div>
         ))}
@@ -164,7 +159,7 @@ export const AnimalHabitatGame: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm font-bold text-slate-700">
           {lang === 'en'
-            ? 'Help every animal find its cozy home: Forest, Ocean, Desert, or River!'
+            ? 'Help every animal find its natural home: Forest, Ocean, Desert, or River!'
             : 'ഓരോ ജീവിക്കും അതിന്റെ വാസസ്ഥലം കണ്ടെത്താൻ സഹായിക്കൂ!'}
         </p>
         <div className="flex items-center gap-2">
@@ -203,7 +198,7 @@ export const AnimalHabitatGame: React.FC = () => {
                 setSelectedId(a.id);
                 setWrong(false);
               }}
-              className={`rounded-2xl border-2 p-2.5 flex flex-col items-center gap-1 cursor-pointer transition ${
+              className={`rounded-2xl border-2 p-2.5 flex flex-col items-center gap-1.5 cursor-pointer transition ${
                 done
                   ? 'bg-emerald-50 border-emerald-400 opacity-50'
                   : active
@@ -211,7 +206,7 @@ export const AnimalHabitatGame: React.FC = () => {
                     : 'bg-white border-sky-200 hover:bg-sky-50'
               }`}
             >
-              <AnimalSvg id={a.id} className="w-16 h-16" />
+              <AnimalSvg id={a.id} className="w-full h-24" />
               <span className="font-extrabold text-xs text-slate-800">{a.name[lang]}</span>
             </button>
           );
@@ -229,9 +224,6 @@ export const AnimalHabitatGame: React.FC = () => {
             tabIndex={0}
             className={`clay-card ${h.color} text-white p-4 text-center cursor-pointer`}
           >
-            <div className="text-2xl">
-              {h.id === 'forest' ? '🌲' : h.id === 'ocean' ? '🌊' : h.id === 'desert' ? '🏜️' : '💧'}
-            </div>
             <div className="font-extrabold text-sm">{h.label[lang]}</div>
           </div>
         ))}
@@ -290,7 +282,7 @@ export const FestivalDetectiveGame: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
-        <FestivalSvg id={target.id} className="w-full h-48" />
+        <FestivalSvg id={target.id} className="w-full h-56" />
         <div className="space-y-3">
           <p className="font-bold text-slate-800 text-sm">
             🎉 {target.clothesAndFun[lang]} • 🍛 {target.traditionalFood[lang]}
@@ -300,8 +292,8 @@ export const FestivalDetectiveGame: React.FC = () => {
               const isCorrect = opt.id === target.id;
               let cls = 'bg-purple-50 border-purple-200 text-slate-800 hover:bg-purple-100';
               if (choice !== null) {
-                if (isCorrect) cls = 'bg-emerald-500 border-emerald-600 text-white';
-                else if (choice === i) cls = 'bg-rose-400 border-rose-500 text-white';
+                if (isCorrect) cls = 'bg-emerald-600 border-emerald-700 text-white';
+                else if (choice === i) cls = 'bg-rose-500 border-rose-600 text-white';
               }
               return (
                 <button
@@ -334,7 +326,7 @@ export const FestivalDetectiveGame: React.FC = () => {
                 setChoice(null);
                 setIdx((n) => (n + 1) % FESTIVALS.length);
               }}
-              className="clay-btn bg-purple-500 text-white px-4 py-2 text-xs font-extrabold cursor-pointer"
+              className="clay-btn bg-purple-600 text-white px-4 py-2 text-xs font-extrabold cursor-pointer"
             >
               {lang === 'en' ? 'Next Festival →' : 'അടുത്തത് →'}
             </button>
@@ -345,11 +337,20 @@ export const FestivalDetectiveGame: React.FC = () => {
   );
 };
 
-// 8. NATURE TREASURE HUNT
+// 8. NATURE TREASURE HUNT (REAL PHOTOGRAPHIC SCENE)
 export const NatureTreasureHuntGame: React.FC = () => {
   const { lang, t, winMiniGame } = useApp();
   const [found, setFound] = useState<string[]>([]);
   const [hintOn, setHintOn] = useState(false);
+
+  const treasurePhotoKey: Record<string, string> = {
+    sun: 'nature-sun',
+    hornbill: 'nature-hornbill',
+    waterfall: 'nature-scene',
+    elephant: 'animal-elephant',
+    butterfly: 'nature-butterfly',
+    lotus: 'lotus',
+  };
 
   const handleFind = (id: string) => {
     if (found.includes(id)) return;
@@ -418,51 +419,41 @@ export const NatureTreasureHuntGame: React.FC = () => {
         </div>
       )}
 
-      <div className="rounded-3xl overflow-hidden border-4 border-emerald-200">
-        <svg viewBox="0 0 800 400" className="w-full h-auto block bg-sky-200">
-          <rect width="800" height="400" fill="#bae6fd" />
-          <path d="M 0 250 Q 190 110 420 210 Q 610 110 800 230 L 800 400 L 0 400 Z" fill="#4ade80" />
-          <path d="M 0 305 Q 320 265 800 305 L 800 400 L 0 400 Z" fill="#22c55e" />
-          <ellipse cx="360" cy="345" rx="180" ry="42" fill="#38bdf8" />
-          <rect x="155" y="120" width="26" height="150" fill="#78350f" />
-          <circle cx="168" cy="110" r="64" fill="#15803d" />
+      <div className="relative rounded-2xl overflow-hidden border-2 border-emerald-300 shadow-lg">
+        <img
+          src="./images/nature-scene.jpg"
+          alt={lang === 'en' ? 'Nature Landscape' : 'പ്രകൃതിദൃശ്യം'}
+          className="w-full h-[340px] sm:h-[400px] object-cover"
+        />
+        <div className="absolute inset-0 bg-slate-900/15" />
 
-          {/* Sun */}
-          <g transform="translate(672, 72)" className="cursor-pointer" onClick={() => handleFind('sun')}>
-            <circle cx="0" cy="0" r="36" fill="#facc15" stroke={found.includes('sun') ? '#16a34a' : '#eab308'} strokeWidth="4" />
-          </g>
-          {/* Hornbill */}
-          <g transform="translate(175, 126)" className="cursor-pointer" onClick={() => handleFind('hornbill')}>
-            <ellipse cx="0" cy="0" rx="18" ry="12" fill="#1e293b" />
-            <polygon points="12,-8 36,-4 14,4" fill="#facc15" />
-          </g>
-          {/* Waterfall */}
-          <g transform="translate(415, 180)" className="cursor-pointer" onClick={() => handleFind('waterfall')}>
-            <path d="M -20 -10 Q 0 50 -8 125 L 34 125 Q 28 50 22 -10 Z" fill="#0ea5e9" stroke="#e0f2fe" strokeWidth="4" />
-          </g>
-          {/* Elephant */}
-          <g transform="translate(575, 275)" className="cursor-pointer" onClick={() => handleFind('elephant')}>
-            <ellipse cx="0" cy="0" rx="32" ry="22" fill="#64748b" />
-            <circle cx="-24" cy="-8" r="16" fill="#64748b" />
-            <path d="M -38 -4 Q -50 12 -40 24" fill="none" stroke="#64748b" strokeWidth="7" strokeLinecap="round" />
-          </g>
-          {/* Butterfly */}
-          <g transform="translate(115, 285)" className="cursor-pointer" onClick={() => handleFind('butterfly')}>
-            <ellipse cx="-10" cy="-6" rx="12" ry="9" fill="#ec4899" />
-            <ellipse cx="10" cy="-6" rx="12" ry="9" fill="#ec4899" />
-            <rect x="-2" y="-10" width="4" height="20" rx="2" fill="#0f172a" />
-          </g>
-          {/* Lotus */}
-          <g transform="translate(335, 330)" className="cursor-pointer" onClick={() => handleFind('lotus')}>
-            <ellipse cx="0" cy="14" rx="26" ry="7" fill="#16a34a" />
-            <path d="M 0 -16 Q 18 0 0 14 Q -18 0 0 -16 Z" fill="#f472b6" />
-          </g>
-        </svg>
+        {NATURE_TREASURE_OBJECTS.map((obj) => {
+          const isFound = found.includes(obj.id);
+          return (
+            <button
+              key={obj.id}
+              type="button"
+              onClick={() => handleFind(obj.id)}
+              style={{ left: `${obj.xPercent}%`, top: `${obj.yPercent}%` }}
+              className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full p-1 transition cursor-pointer shadow-lg ${
+                isFound
+                  ? 'ring-4 ring-emerald-400 bg-emerald-500 scale-110'
+                  : 'ring-2 ring-white bg-white/90 hover:scale-115'
+              }`}
+            >
+              <img
+                src={`./images/${treasurePhotoKey[obj.id]}.jpg`}
+                alt={obj.name[lang]}
+                className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover"
+              />
+            </button>
+          );
+        })}
       </div>
 
       {found.length === NATURE_TREASURE_OBJECTS.length && (
         <div className="p-4 rounded-2xl bg-emerald-100 border-2 border-emerald-400 text-emerald-950 font-extrabold text-center animate-pop-in">
-          🎉 {lang === 'en' ? 'Nature Treasure Hunter! All 6 hidden wonders found!' : 'പ്രകൃതിയിലെ 6 നിധികളും കണ്ടെത്തി!'}
+          🎉 {lang === 'en' ? 'Nature Treasure Hunter! All 6 hidden wonders found!' : 'പ്രകൃതിയിലെ 6 വിസ്മയങ്ങളും കണ്ടെത്തി!'}
         </div>
       )}
     </div>

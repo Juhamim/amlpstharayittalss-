@@ -1056,7 +1056,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     difficulty: 3,
     question: { en: 'What do the 3 Rs of saving the Earth stand for?', ml: 'പരിസ്ഥിതി സംരക്ഷണത്തിലെ "3 Rs" എന്നത് എന്താണ്?' },
     options: [
-      { en: 'Reduce, Reuse, Recycle', ml: 'കുറയ്ക്കുക (Reduce), വീണ്ടും ഉപയോഗിക്കുക (Reuse), പുനരുപയോഗം (Recycle)' },
+      { en: 'Reduce, Reuse, Recycle', ml: 'കുറയ്ക്കുക, വീണ്ടും ഉപയോഗിക്കുക, പുനരുപയോഗം' },
       { en: 'Run, Rest, Read', ml: 'ഓടുക, വിശ്രമിക്കുക, വായിക്കുക' },
       { en: 'Red, Rose, Rainbow', ml: 'ചുവപ്പ്, റോസ്, മഴവില്ല്' },
       { en: 'Rain, River, Road', ml: 'മഴ, പുഴ, റോഡ്' },
@@ -1587,7 +1587,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     id: 'trn-10',
     category: 'transport',
     difficulty: 2,
-    question: { en: 'On a traffic signal light, what does the GREEN light tell vehicles to do?', ml: 'ട്രാഫിക് സിഗ്നലിലെ പച്ച (Green) വെളിച്ചം എന്തിനെയാണ് സൂചിപ്പിക്കുന്നത്?' },
+    question: { en: 'On a traffic signal light, what does the GREEN light tell vehicles to do?', ml: 'ട്രാഫിക് സിഗ്നലിലെ പച്ച വെളിച്ചം എന്തിനെയാണ് സൂചിപ്പിക്കുന്നത്?' },
     options: [
       { en: 'Go safely!', ml: 'മുന്നോട്ട് പോകാം' },
       { en: 'Stop immediately', ml: 'നിൽക്കുക' },

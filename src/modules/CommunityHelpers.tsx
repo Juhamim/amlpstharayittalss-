@@ -40,7 +40,7 @@ export const CommunityHelpers: React.FC = () => {
     <div className="space-y-6 pb-10">
       <div className="clay-card bg-gradient-to-r from-rose-400 to-pink-500 text-white p-6">
         <h1 className="font-display text-2xl sm:text-3xl font-extrabold">
-          👨‍🚒 {lang === 'en' ? 'Community Helpers – നമ്മുടെ സഹായികൾ' : 'നമ്മുടെ സമൂഹത്തിലെ സഹായികൾ'}
+          👨‍🚒 {lang === 'en' ? 'Community Helpers' : 'നമ്മുടെ സമൂഹത്തിലെ സഹായികൾ'}
         </h1>
         <p className={`text-rose-50 font-semibold mt-1 ${lang === 'ml' ? 'font-ml' : ''}`}>
           {lang === 'en'
@@ -114,8 +114,8 @@ export const CommunityHelpers: React.FC = () => {
               className="clay-card bg-white p-4 text-left space-y-3 cursor-pointer"
             >
               <div className="flex items-center justify-between gap-2">
-                <HelperSvg id={h.id} className="w-24 h-24 shrink-0" />
-                <ToolSvg id={h.id} className="w-16 h-16 shrink-0" />
+                <HelperSvg id={h.id} className="w-28 h-24 shrink-0" />
+                <ToolSvg id={h.id} className="w-20 h-20 shrink-0" />
               </div>
               <div>
                 <h2 className="font-display text-xl font-extrabold text-slate-800">{h.name[lang]}</h2>

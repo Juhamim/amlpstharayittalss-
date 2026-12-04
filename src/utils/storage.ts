@@ -1,11 +1,11 @@
 import { ExplorerProgress, Language } from '../types';
 import { evaluateUnlockedBadges } from '../data/badgesData';
 
-const STORAGE_KEY_PROGRESS = 'ss_fest_junior_explorers_progress_v1';
-const STORAGE_KEY_LANG = 'ss_fest_junior_explorers_lang_v1';
+const STORAGE_KEY_PROGRESS = 'ss_fest_junior_explorers_progress_v2';
+const STORAGE_KEY_LANG = 'ss_fest_junior_explorers_lang_v2';
 
 export const DEFAULT_PROGRESS: ExplorerProgress = {
-  explorerName: 'Little Champ',
+  explorerName: 'കുഞ്ഞു സഞ്ചാരി',
   stars: 0,
   score: 0,
   visitedModules: [],
@@ -22,9 +22,9 @@ export const DEFAULT_PROGRESS: ExplorerProgress = {
 export function loadLanguage(): Language {
   try {
     const saved = localStorage.getItem(STORAGE_KEY_LANG);
-    return saved === 'ml' ? 'ml' : 'en';
+    return saved === 'en' ? 'en' : 'ml';
   } catch {
-    return 'en';
+    return 'ml';
   }
 }
 

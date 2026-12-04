@@ -11,12 +11,10 @@ export const HistoryHeritage: React.FC = () => {
   const { lang, t, awardStars } = useApp();
   const [tab, setTab] = useState<'learn' | 'timetravel' | 'museum'>('learn');
 
-  // Time Traveller state
   const [stopIdx, setStopIdx] = useState(0);
   const [stopChoice, setStopChoice] = useState<number | null>(null);
   const [completedStops, setCompletedStops] = useState<string[]>([]);
 
-  // Mystery Museum match state
   const [selectedArtifactId, setSelectedArtifactId] = useState<string | null>(MUSEUM_ARTIFACTS[0].id);
   const [matchedArtifacts, setMatchedArtifacts] = useState<string[]>([]);
   const [museumFeedback, setMuseumFeedback] = useState<'correct' | 'wrong' | null>(null);
@@ -30,6 +28,13 @@ export const HistoryHeritage: React.FC = () => {
       ),
     []
   );
+
+  const topicImageMap: Record<string, string> = {
+    'what-is-history': 'palm-leaf',
+    'early-shelters': 'ancient-village',
+    'old-inventions': 'ancient-tools',
+    'traditional-work': 'clay-pot',
+  };
 
   const handleStopAnswer = (idx: number) => {
     if (stopChoice !== null) return;
@@ -68,21 +73,21 @@ export const HistoryHeritage: React.FC = () => {
 
   return (
     <div className="space-y-6 pb-10">
-      <div className="clay-card bg-gradient-to-r from-amber-500 to-yellow-600 text-white p-6">
+      <div className="clay-card bg-gradient-to-r from-amber-700 to-yellow-700 text-white p-6">
         <h1 className="font-display text-2xl sm:text-3xl font-extrabold">
-          🏛️ {lang === 'en' ? 'History and Heritage – ചരിത്രവും പൈതൃകവും' : 'ചരിത്രവും പൈതൃകവും – History & Heritage'}
+          🏛️ {lang === 'en' ? 'History and Heritage' : 'ചരിത്രവും പൈതൃകവും'}
         </h1>
         <p className={`text-amber-50 font-semibold mt-1 ${lang === 'ml' ? 'font-ml' : ''}`}>
           {lang === 'en'
-            ? 'Explore how people lived long ago, ride Chinnu’s Time Machine, and solve the Mystery Museum!'
+            ? 'Explore how people lived long ago, travel through 5 historical eras, and identify real museum artifacts.'
             : 'പണ്ടുകാലത്തെ ജീവിതവും നാലുകെട്ടുകളും കോട്ടകളും മ്യൂസിയം വസ്തുക്കളും പരിചയപ്പെടാം!'}
         </p>
 
         <div className="flex flex-wrap gap-2 mt-4">
           {[
-            { id: 'learn', label: { en: '📜 Story of History', ml: '📜 എന്താണ് ചരിത്രം?' } },
-            { id: 'timetravel', label: { en: '⏳ Time Traveller (5 Stops)', ml: '⏳ ടൈം ട്രാവലർ' } },
-            { id: 'museum', label: { en: '🏺 Mystery Museum Match', ml: '🏺 മ്യൂസിയം വസ്തുക്കൾ' } },
+            { id: 'learn', label: { en: 'Story of History', ml: '📜 എന്താണ് ചരിത്രം?' } },
+            { id: 'timetravel', label: { en: 'Time Traveller (5 Stops)', ml: '⏳ ചരിത്ര യാത്ര (5 ഘട്ടങ്ങൾ)' } },
+            { id: 'museum', label: { en: 'Mystery Museum Match', ml: '🏺 മ്യൂസിയം വസ്തുക്കൾ' } },
           ].map((btn) => (
             <button
               key={btn.id}
@@ -92,7 +97,7 @@ export const HistoryHeritage: React.FC = () => {
                 setTab(btn.id as typeof tab);
               }}
               className={`clay-btn px-4 py-2 text-xs sm:text-sm font-extrabold cursor-pointer ${
-                tab === btn.id ? 'bg-white text-amber-900' : 'bg-white/25 text-white hover:bg-white/35'
+                tab === btn.id ? 'bg-white text-amber-950' : 'bg-white/20 text-white hover:bg-white/30'
               }`}
             >
               {btn.label[lang]}
@@ -118,8 +123,8 @@ export const HistoryHeritage: React.FC = () => {
               }
             : tab === 'timetravel'
               ? {
-                  en: `Welcome to ${currentStop.title.en}! Read the story and answer Chinnu’s Time Machine question!`,
-                  ml: `${currentStop.title.ml} സ്റ്റോപ്പിലേക്ക് സ്വാഗതം! കഥ വായിച്ച് ചോദ്യത്തിന് ഉത്തരം പറയൂ!`,
+                  en: `Welcome to ${currentStop.title.en}! Read the story and answer the question!`,
+                  ml: `${currentStop.title.ml} ഘട്ടത്തിലേക്ക് സ്വാഗതം! വിവരണം വായിച്ച് ചോദ്യത്തിന് ഉത്തരം പറയൂ!`,
                 }
               : museumFeedback === 'correct'
                 ? APP_TEXT.correctFeedback
@@ -134,20 +139,20 @@ export const HistoryHeritage: React.FC = () => {
 
       {tab === 'learn' && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          {HISTORY_TOPICS.map((topic, idx) => {
-            const artKeys = ['palm-leaf', 'clay-pot', 'old-coins', 'ancient-tools'];
-            return (
-              <div key={topic.id} className="clay-card bg-white p-5 flex items-start gap-4">
-                <HistoryArtifactSvg id={artKeys[idx % artKeys.length]} className="w-20 h-20 shrink-0" />
-                <div className="space-y-1.5">
-                  <h2 className="font-display text-xl font-extrabold text-slate-800">{topic.title[lang]}</h2>
-                  <p className={`text-sm text-slate-600 font-semibold leading-relaxed ${lang === 'ml' ? 'font-ml' : ''}`}>
-                    {topic.description[lang]}
-                  </p>
-                </div>
+          {HISTORY_TOPICS.map((topic) => (
+            <div key={topic.id} className="clay-card bg-white p-5 flex flex-col sm:flex-row items-start gap-4">
+              <HistoryArtifactSvg
+                id={topicImageMap[topic.id] || 'palm-leaf'}
+                className="w-full sm:w-32 h-36 sm:h-28 shrink-0"
+              />
+              <div className="space-y-1.5">
+                <h2 className="font-display text-xl font-extrabold text-slate-800">{topic.title[lang]}</h2>
+                <p className={`text-sm text-slate-600 font-semibold leading-relaxed ${lang === 'ml' ? 'font-ml' : ''}`}>
+                  {topic.description[lang]}
+                </p>
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
       )}
 
@@ -167,7 +172,7 @@ export const HistoryHeritage: React.FC = () => {
                   }}
                   className={`clay-btn px-4 py-2 text-xs sm:text-sm font-extrabold cursor-pointer flex items-center gap-1.5 ${
                     stopIdx === idx
-                      ? 'bg-amber-500 text-white'
+                      ? 'bg-amber-600 text-white'
                       : done
                         ? 'bg-emerald-100 text-emerald-900'
                         : 'bg-white text-slate-700'
@@ -187,24 +192,20 @@ export const HistoryHeritage: React.FC = () => {
                 {currentStop.eraLabel[lang]}
               </span>
               <span className="text-xs font-extrabold text-emerald-700">
-                {completedStops.length} / {TIME_TRAVELLER_STOPS.length} {lang === 'en' ? 'Stops Solved' : 'സ്റ്റോപ്പുകൾ പൂർത്തിയായി'}
+                {completedStops.length} / {TIME_TRAVELLER_STOPS.length}{' '}
+                {lang === 'en' ? 'Stops Solved' : 'ഘട്ടങ്ങൾ പൂർത്തിയായി'}
               </span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-              <div className="md:col-span-4 rounded-3xl bg-amber-50 p-4 flex flex-col items-center gap-2 border-2 border-amber-200">
-                <HistoryArtifactSvg
-                  id={
-                    ['ancient-tools', 'traditional-lamp', 'old-coins', 'clay-pot', 'palm-leaf'][stopIdx % 5]
-                  }
-                  className="w-28 h-28"
-                />
+              <div className="md:col-span-5 space-y-2">
+                <HistoryArtifactSvg id={currentStop.illustrationId} className="w-full h-52" />
                 <h2 className="font-display text-xl font-extrabold text-center text-slate-800">
                   {currentStop.title[lang]}
                 </h2>
               </div>
 
-              <div className="md:col-span-8 space-y-3">
+              <div className="md:col-span-7 space-y-3">
                 <p className={`text-slate-800 font-bold text-base ${lang === 'ml' ? 'font-ml' : ''}`}>
                   {currentStop.story[lang]}
                 </p>
@@ -214,10 +215,10 @@ export const HistoryHeritage: React.FC = () => {
               </div>
             </div>
 
-            <div className="rounded-3xl bg-amber-50 border-2 border-amber-200 p-4 sm:p-5 space-y-3">
+            <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 sm:p-5 space-y-3">
               <div className="flex items-center gap-1.5 text-xs font-black uppercase text-amber-900">
                 <Sparkles className="w-4 h-4 text-amber-600" />
-                <span>{lang === 'en' ? 'Time Machine Question' : 'ടൈം മെഷീൻ ചോദ്യം'}</span>
+                <span>{lang === 'en' ? 'History Question' : 'ചരിത്ര ചോദ്യം'}</span>
               </div>
               <p className={`font-extrabold text-slate-800 ${lang === 'ml' ? 'font-ml' : ''}`}>
                 {currentStop.question.prompt[lang]}
@@ -229,8 +230,8 @@ export const HistoryHeritage: React.FC = () => {
                   const isPicked = stopChoice === idx;
                   let cls = 'bg-white hover:bg-amber-100 text-slate-800 border-amber-200';
                   if (stopChoice !== null) {
-                    if (isCorrect) cls = 'bg-emerald-500 text-white border-emerald-600';
-                    else if (isPicked) cls = 'bg-rose-400 text-white border-rose-500';
+                    if (isCorrect) cls = 'bg-emerald-600 text-white border-emerald-700';
+                    else if (isPicked) cls = 'bg-rose-500 text-white border-rose-600';
                     else cls = 'bg-white/60 text-slate-400 border-slate-200';
                   }
                   return (
@@ -258,9 +259,9 @@ export const HistoryHeritage: React.FC = () => {
                       setStopChoice(null);
                       setStopIdx((i) => (i + 1) % TIME_TRAVELLER_STOPS.length);
                     }}
-                    className="clay-btn bg-amber-500 text-white px-4 py-2 text-xs font-extrabold cursor-pointer"
+                    className="clay-btn bg-amber-600 text-white px-4 py-2 text-xs font-extrabold cursor-pointer"
                   >
-                    {lang === 'en' ? 'Next Stop →' : 'അടുത്ത സ്റ്റോപ്പ് →'}
+                    {lang === 'en' ? 'Next Stop →' : 'അടുത്ത ഘട്ടം →'}
                   </button>
                 </div>
               )}
@@ -316,7 +317,7 @@ export const HistoryHeritage: React.FC = () => {
                           : 'bg-white border-slate-200 hover:bg-amber-50'
                     }`}
                   >
-                    <HistoryArtifactSvg id={art.illustrationId} className="w-16 h-16 shrink-0" />
+                    <HistoryArtifactSvg id={art.illustrationId} className="w-20 h-16 shrink-0" />
                     <div className="flex-1">
                       <div className="font-extrabold text-slate-800 text-sm sm:text-base">{art.name[lang]}</div>
                       {matched && (
@@ -342,7 +343,7 @@ export const HistoryHeritage: React.FC = () => {
                     onClick={() => handleMuseumMatch(item.id)}
                     className={`w-full rounded-2xl border-2 p-4 text-left transition cursor-pointer ${
                       matched
-                        ? 'bg-emerald-500 text-white border-emerald-600'
+                        ? 'bg-emerald-600 text-white border-emerald-700'
                         : 'bg-sky-50 hover:bg-sky-100 text-slate-800 border-sky-200'
                     }`}
                   >
@@ -357,7 +358,7 @@ export const HistoryHeritage: React.FC = () => {
 
           {matchedArtifacts.length === MUSEUM_ARTIFACTS.length && (
             <div className="p-4 rounded-2xl bg-emerald-100 border-2 border-emerald-400 text-emerald-950 font-extrabold text-center">
-              🎉 {lang === 'en' ? 'Bravo! You solved all 5 Mystery Museum treasures!' : 'അഭിനന്ദനങ്ങൾ! മ്യൂസിയത്തിലെ 5 നിധികളും നീ കണ്ടെത്തി!'}
+              🎉 {lang === 'en' ? 'Bravo! You solved all 5 Mystery Museum treasures!' : 'അഭിനന്ദനങ്ങൾ! മ്യൂസിയത്തിലെ 5 വസ്തുക്കളും നീ തിരിച്ചറിഞ്ഞു!'}
             </div>
           )}
         </div>

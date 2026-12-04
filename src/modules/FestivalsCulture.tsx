@@ -7,6 +7,7 @@ import {
   TRADITIONAL_INSTRUMENTS,
 } from '../data/festivalsData';
 import { FestivalSvg } from '../components/illustrations/WorldCultureSvg';
+import { RealPhoto } from '../components/RealPhoto';
 import { ChinnuMascot } from '../components/ChinnuMascot';
 import { soundEngine } from '../utils/audioEngine';
 import { APP_TEXT } from '../data/translations';
@@ -15,19 +16,15 @@ export const FestivalsCulture: React.FC = () => {
   const { lang, t, awardStars } = useApp();
   const [tab, setTab] = useState<'festivals' | 'match' | 'food' | 'arts' | 'instruments'>('festivals');
 
-  // Activity 1: Festival Picture Match
   const [festIdx, setFestIdx] = useState(0);
   const [festChoice, setFestChoice] = useState<number | null>(null);
 
-  // Activity 2: Traditional Food ID
   const [foodIdx, setFoodIdx] = useState(0);
   const [foodChoice, setFoodChoice] = useState<number | null>(null);
 
-  // Activity 3: Art Form Match
   const [artIdx, setArtIdx] = useState(0);
   const [artChoice, setArtChoice] = useState<number | null>(null);
 
-  // Activity 4: Instrument Sound Recognition
   const [instIdx, setInstIdx] = useState(0);
   const [instChoice, setInstChoice] = useState<number | null>(null);
 
@@ -48,23 +45,23 @@ export const FestivalsCulture: React.FC = () => {
 
   return (
     <div className="space-y-6 pb-10">
-      <div className="clay-card bg-gradient-to-r from-purple-500 to-fuchsia-600 text-white p-6">
+      <div className="clay-card bg-gradient-to-r from-purple-700 to-fuchsia-700 text-white p-6">
         <h1 className="font-display text-2xl sm:text-3xl font-extrabold">
-          🎉 {lang === 'en' ? 'Festivals and Culture – ഉത്സവങ്ങളും സംസ്കാരവും' : 'ഉത്സവങ്ങളും സംസ്കാരവും'}
+          🎉 {lang === 'en' ? 'Festivals and Culture' : 'ഉത്സവങ്ങളും സംസ്കാരവും'}
         </h1>
         <p className={`text-purple-50 font-semibold mt-1 ${lang === 'ml' ? 'font-ml' : ''}`}>
           {lang === 'en'
-            ? 'Celebrate 8 joyful Indian & Kerala festivals, delicious foods, dance arts & musical drums!'
+            ? 'Celebrate 8 joyful Indian & Kerala festivals, traditional foods, dance arts & musical drums!'
             : '8 ആഘോഷങ്ങളും പരമ്പരാഗത ഭക്ഷണവും കലാരൂപങ്ങളും വാദ്യോപകരണങ്ങളും പരിചയപ്പെടാം!'}
         </p>
 
         <div className="flex flex-wrap gap-2 mt-4">
           {[
-            { id: 'festivals', label: { en: '🏮 8 Festivals', ml: '🏮 8 ഉത്സവങ്ങൾ' } },
-            { id: 'match', label: { en: '🖼️ Picture Match', ml: '🖼️ ഉത്സവ ചിത്രം' } },
-            { id: 'food', label: { en: '🍛 Traditional Foods', ml: '🍛 ഉത്സവ ഭക്ഷണം' } },
-            { id: 'arts', label: { en: '🎭 Art Forms', ml: '🎭 കലാരൂപങ്ങൾ' } },
-            { id: 'instruments', label: { en: '🥁 Musical Drums', ml: '🥁 വാദ്യോപകരണങ്ങൾ' } },
+            { id: 'festivals', label: { en: '8 Festivals', ml: '🏮 8 ഉത്സവങ്ങൾ' } },
+            { id: 'match', label: { en: 'Picture Match', ml: '🖼️ ഉത്സവ ചിത്രം' } },
+            { id: 'food', label: { en: 'Traditional Foods', ml: '🍛 ഉത്സവ ഭക്ഷണം' } },
+            { id: 'arts', label: { en: 'Art Forms', ml: '🎭 കലാരൂപങ്ങൾ' } },
+            { id: 'instruments', label: { en: 'Musical Drums', ml: '🥁 വാദ്യോപകരണങ്ങൾ' } },
           ].map((btn) => (
             <button
               key={btn.id}
@@ -74,7 +71,7 @@ export const FestivalsCulture: React.FC = () => {
                 setTab(btn.id as typeof tab);
               }}
               className={`clay-btn px-3.5 py-2 text-xs sm:text-sm font-extrabold cursor-pointer ${
-                tab === btn.id ? 'bg-white text-purple-900' : 'bg-white/25 text-white'
+                tab === btn.id ? 'bg-white text-purple-900' : 'bg-white/20 text-white'
               }`}
             >
               {btn.label[lang]}
@@ -95,7 +92,7 @@ export const FestivalsCulture: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {FESTIVALS.map((f) => (
             <div key={f.id} className="clay-card bg-white p-4 space-y-2.5">
-              <FestivalSvg id={f.id} className="w-full h-36" />
+              <FestivalSvg id={f.id} className="w-full h-40" />
               <div className={`inline-block px-2.5 py-0.5 rounded-full bg-gradient-to-r ${f.color} text-white text-[10px] font-black`}>
                 {f.regionNote[lang]}
               </div>
@@ -116,14 +113,14 @@ export const FestivalsCulture: React.FC = () => {
           <h2 className="font-display text-xl font-extrabold text-slate-800">
             🖼️ {lang === 'en' ? 'Festival Picture Matching: Which Festival Is This?' : 'ചിത്രം നോക്കി ഉത്സവം തിരിച്ചറിയാം!'}
           </h2>
-          <FestivalSvg id={currentFest.id} className="w-full h-52" />
+          <FestivalSvg id={currentFest.id} className="w-full h-56" />
           <div className="grid grid-cols-2 gap-3">
             {festOptions.map((opt, idx) => {
               const isCorrect = opt.id === currentFest.id;
               let cls = 'bg-purple-50 hover:bg-purple-100 border-purple-200 text-slate-800';
               if (festChoice !== null) {
-                if (isCorrect) cls = 'bg-emerald-500 text-white border-emerald-600';
-                else if (festChoice === idx) cls = 'bg-rose-400 text-white border-rose-500';
+                if (isCorrect) cls = 'bg-emerald-600 text-white border-emerald-700';
+                else if (festChoice === idx) cls = 'bg-rose-500 text-white border-rose-600';
               }
               return (
                 <button
@@ -158,7 +155,7 @@ export const FestivalsCulture: React.FC = () => {
                   setFestChoice(null);
                   setFestIdx((i) => (i + 1) % FESTIVALS.length);
                 }}
-                className="clay-btn bg-purple-500 text-white px-4 py-2 text-xs font-extrabold cursor-pointer"
+                className="clay-btn bg-purple-600 text-white px-4 py-2 text-xs font-extrabold cursor-pointer"
               >
                 {lang === 'en' ? 'Next Festival →' : 'അടുത്തത് →'}
               </button>
@@ -172,14 +169,14 @@ export const FestivalsCulture: React.FC = () => {
           <h2 className="font-display text-xl font-extrabold text-slate-800">
             🍛 {lang === 'en' ? `Which special food do families share on ${currentFoodFest.name.en}?` : `${currentFoodFest.name.ml} ആഘോഷത്തിന് ഒരുക്കുന്ന പ്രധാന വിഭവം ഏത്?`}
           </h2>
-          <FestivalSvg id={currentFoodFest.id} className="w-full h-44" />
+          <FestivalSvg id={currentFoodFest.id} className="w-full h-48" />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {foodOptions.map((opt, idx) => {
               const isCorrect = opt.id === currentFoodFest.id;
               let cls = 'bg-amber-50 hover:bg-amber-100 border-amber-200 text-slate-800';
               if (foodChoice !== null) {
-                if (isCorrect) cls = 'bg-emerald-500 text-white border-emerald-600';
-                else if (foodChoice === idx) cls = 'bg-rose-400 text-white border-rose-500';
+                if (isCorrect) cls = 'bg-emerald-600 text-white border-emerald-700';
+                else if (foodChoice === idx) cls = 'bg-rose-500 text-white border-rose-600';
               }
               return (
                 <button
@@ -210,7 +207,7 @@ export const FestivalsCulture: React.FC = () => {
                 setFoodChoice(null);
                 setFoodIdx((i) => (i + 1) % FESTIVALS.length);
               }}
-              className="clay-btn bg-amber-500 text-white px-4 py-2 text-xs font-extrabold cursor-pointer"
+              className="clay-btn bg-amber-600 text-white px-4 py-2 text-xs font-extrabold cursor-pointer"
             >
               {lang === 'en' ? 'Next Food Quiz →' : 'അടുത്തത് →'}
             </button>
@@ -222,8 +219,8 @@ export const FestivalsCulture: React.FC = () => {
         <div className="space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {CULTURAL_ART_FORMS.map((art) => (
-              <div key={art.id} className="clay-card bg-white p-4 space-y-2">
-                <div className="text-4xl">{art.icon}</div>
+              <div key={art.id} className="clay-card bg-white p-4 space-y-2.5">
+                <RealPhoto srcKey={`art-${art.id}`} alt={art.name[lang]} className="w-full h-40" />
                 <div className="text-[11px] font-black text-purple-600 uppercase">{art.origin[lang]}</div>
                 <h3 className="font-display text-lg font-extrabold text-slate-800">{art.name[lang]}</h3>
                 <p className={`text-xs font-semibold text-slate-600 ${lang === 'ml' ? 'font-ml' : ''}`}>
@@ -237,6 +234,7 @@ export const FestivalsCulture: React.FC = () => {
             <h3 className="font-display text-lg font-extrabold text-slate-800">
               🎭 {lang === 'en' ? 'Art Form Clue Match!' : 'കലാരൂപം തിരിച്ചറിയാം!'}
             </h3>
+            <RealPhoto srcKey={`art-${currentArt.id}`} alt={currentArt.name[lang]} className="w-full h-48" />
             <p className="p-3 rounded-2xl bg-purple-50 font-bold text-slate-800 text-sm">
               {currentArt.clue[lang]}
             </p>
@@ -245,8 +243,8 @@ export const FestivalsCulture: React.FC = () => {
                 const isCorrect = opt.id === currentArt.id;
                 let cls = 'bg-sky-50 border-sky-200 text-slate-800';
                 if (artChoice !== null) {
-                  if (isCorrect) cls = 'bg-emerald-500 text-white border-emerald-600';
-                  else if (artChoice === idx) cls = 'bg-rose-400 text-white border-rose-500';
+                  if (isCorrect) cls = 'bg-emerald-600 text-white border-emerald-700';
+                  else if (artChoice === idx) cls = 'bg-rose-500 text-white border-rose-600';
                 }
                 return (
                   <button
@@ -264,7 +262,7 @@ export const FestivalsCulture: React.FC = () => {
                     }}
                     className={`rounded-2xl border-2 p-3 font-extrabold text-sm cursor-pointer transition ${cls}`}
                   >
-                    {opt.icon} {opt.name[lang]}
+                    {opt.name[lang]}
                   </button>
                 );
               })}
@@ -277,7 +275,7 @@ export const FestivalsCulture: React.FC = () => {
                   setArtChoice(null);
                   setArtIdx((i) => (i + 1) % CULTURAL_ART_FORMS.length);
                 }}
-                className="clay-btn bg-purple-500 text-white px-4 py-2 text-xs font-extrabold cursor-pointer"
+                className="clay-btn bg-purple-600 text-white px-4 py-2 text-xs font-extrabold cursor-pointer"
               >
                 {lang === 'en' ? 'Next Art Form →' : 'അടുത്ത കലാരൂപം →'}
               </button>
@@ -291,11 +289,9 @@ export const FestivalsCulture: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {TRADITIONAL_INSTRUMENTS.map((inst) => (
               <div key={inst.id} className="clay-card bg-white p-4 space-y-2.5 flex flex-col justify-between">
-                <div className="space-y-1.5">
-                  <div className="text-3xl">
-                    {inst.id === 'chenda' ? '🥁' : inst.id === 'bansuri' ? '🪈' : inst.id === 'tabla' ? '🪘' : '🪕'}
-                  </div>
-                  <div className="text-[11px] font-black text-fuchsia-600 uppercase">{inst.type[lang]}</div>
+                <div className="space-y-2">
+                  <RealPhoto srcKey={`inst-${inst.id}`} alt={inst.name[lang]} className="w-full h-36" />
+                  <div className="text-[11px] font-black text-fuchsia-700 uppercase">{inst.type[lang]}</div>
                   <h3 className="font-display text-lg font-extrabold text-slate-800">{inst.name[lang]}</h3>
                   <p className={`text-xs font-semibold text-slate-600 ${lang === 'ml' ? 'font-ml' : ''}`}>
                     {inst.description[lang]}
@@ -304,7 +300,7 @@ export const FestivalsCulture: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => soundEngine.playInstrument(inst.soundType)}
-                  className="clay-btn bg-fuchsia-500 text-white px-3 py-2 text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="clay-btn bg-fuchsia-600 text-white px-3 py-2 text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <Volume2 className="w-4 h-4" />
                   <span>{lang === 'en' ? 'Play Sound' : 'ശബ്ദം കേൾക്കാം'}</span>
@@ -333,7 +329,7 @@ export const FestivalsCulture: React.FC = () => {
             <button
               type="button"
               onClick={() => soundEngine.playInstrument(currentInst.soundType)}
-              className="clay-btn bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-3 text-sm font-extrabold flex items-center gap-2 mx-auto cursor-pointer"
+              className="clay-btn bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-3 text-sm font-extrabold flex items-center gap-2 mx-auto cursor-pointer"
             >
               <Volume2 className="w-5 h-5" />
               <span>{lang === 'en' ? 'Play Mystery Instrument Sound!' : 'വാദ്യത്തിന്റെ ശബ്ദം കേൾപ്പിക്കൂ!'}</span>
@@ -343,8 +339,8 @@ export const FestivalsCulture: React.FC = () => {
                 const isCorrect = opt.id === currentInst.id;
                 let cls = 'bg-sky-50 border-sky-200 text-slate-800';
                 if (instChoice !== null) {
-                  if (isCorrect) cls = 'bg-emerald-500 text-white border-emerald-600';
-                  else if (instChoice === idx) cls = 'bg-rose-400 text-white border-rose-500';
+                  if (isCorrect) cls = 'bg-emerald-600 text-white border-emerald-700';
+                  else if (instChoice === idx) cls = 'bg-rose-500 text-white border-rose-600';
                 }
                 return (
                   <button
@@ -375,7 +371,7 @@ export const FestivalsCulture: React.FC = () => {
                   setInstChoice(null);
                   setInstIdx((i) => (i + 1) % TRADITIONAL_INSTRUMENTS.length);
                 }}
-                className="clay-btn bg-purple-500 text-white px-4 py-2 text-xs font-extrabold cursor-pointer"
+                className="clay-btn bg-purple-600 text-white px-4 py-2 text-xs font-extrabold cursor-pointer"
               >
                 {lang === 'en' ? 'Next Sound →' : 'അടുത്ത ശബ്ദം →'}
               </button>

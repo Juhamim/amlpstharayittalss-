@@ -8,6 +8,7 @@ import {
   VEHICLES,
 } from '../data/transportData';
 import { VehicleSvg } from '../components/illustrations/WorldCultureSvg';
+import { RealPhoto } from '../components/RealPhoto';
 import { ChinnuMascot } from '../components/ChinnuMascot';
 import { soundEngine } from '../utils/audioEngine';
 import { APP_TEXT } from '../data/translations';
@@ -15,9 +16,8 @@ import { APP_TEXT } from '../data/translations';
 export const TransportCommunication: React.FC = () => {
   const { lang, t, awardStars } = useApp();
   const [tab, setTab] = useState<'vehicles' | 'comm' | 'sort'>('vehicles');
-  const [movingVehicleId, setMovingVehicleId] = useState<string | null>(null);
+  const [activeVehicleId, setActiveVehicleId] = useState<string | null>(null);
 
-  // Where Does It Belong? sorting mini-game
   const [selectedVehicleId, setSelectedVehicleId] = useState<string>(VEHICLES[0].id);
   const [sortedIds, setSortedIds] = useState<string[]>([]);
   const [sortFeedback, setSortFeedback] = useState<'correct' | 'wrong' | null>(null);
@@ -45,21 +45,21 @@ export const TransportCommunication: React.FC = () => {
 
   return (
     <div className="space-y-6 pb-10">
-      <div className="clay-card bg-gradient-to-r from-cyan-500 to-teal-600 text-white p-6">
+      <div className="clay-card bg-gradient-to-r from-cyan-600 to-teal-700 text-white p-6">
         <h1 className="font-display text-2xl sm:text-3xl font-extrabold">
-          🚂 {lang === 'en' ? 'Transport & Communication – ഗതാഗതവും വാർത്താവിനിമയവും' : 'ഗതാഗതവും വാർത്താവിനിമയവും'}
+          🚂 {lang === 'en' ? 'Transport & Communication' : 'ഗതാഗതവും വാർത്താവിനിമയവും'}
         </h1>
         <p className={`text-cyan-50 font-semibold mt-1 ${lang === 'ml' ? 'font-ml' : ''}`}>
           {lang === 'en'
-            ? 'Watch Road, Rail, Water & Air vehicles zoom, learn how messages travel, and play Where Does It Belong!'
+            ? 'Explore Road, Rail, Water & Air vehicles, learn how messages travel, and sort each transport.'
             : 'കര, റെയിൽ, ജല, വ്യോമ വാഹനങ്ങളും കത്ത് മുതൽ ഇന്റർനെറ്റ് വരെയുള്ള വിവരകൈമാറ്റവും പഠിക്കാം!'}
         </p>
 
         <div className="flex flex-wrap gap-2 mt-4">
           {[
-            { id: 'vehicles', label: { en: '🚗 Vehicles World (8)', ml: '🚗 വാഹന ലോകം' } },
-            { id: 'comm', label: { en: '✉️ Communication (7)', ml: '✉️ വാർത്താവിനിമയം' } },
-            { id: 'sort', label: { en: '🎯 Where Does It Belong?', ml: '🎯 വാഹനങ്ങളെ വേർതിരിക്കാം!' } },
+            { id: 'vehicles', label: { en: 'Vehicles World (8)', ml: '🚗 വാഹന ലോകം (8)' } },
+            { id: 'comm', label: { en: 'Communication (7)', ml: '✉️ വാർത്താവിനിമയം (7)' } },
+            { id: 'sort', label: { en: 'Where Does It Belong?', ml: '🎯 വാഹനങ്ങളെ വേർതിരിക്കാം!' } },
           ].map((btn) => (
             <button
               key={btn.id}
@@ -69,7 +69,7 @@ export const TransportCommunication: React.FC = () => {
                 setTab(btn.id as typeof tab);
               }}
               className={`clay-btn px-4 py-2 text-xs sm:text-sm font-extrabold cursor-pointer ${
-                tab === btn.id ? 'bg-white text-teal-900' : 'bg-white/25 text-white'
+                tab === btn.id ? 'bg-white text-teal-900' : 'bg-white/20 text-white'
               }`}
             >
               {btn.label[lang]}
@@ -89,8 +89,8 @@ export const TransportCommunication: React.FC = () => {
         message={
           tab === 'vehicles'
             ? {
-                en: 'Tap any vehicle card to watch it cruise across the screen!',
-                ml: 'ഏതെങ്കിലും വാഹനത്തിൽ തൊട്ട് അത് ഓടുന്നതും പറക്കുന്നതും കാണൂ!',
+                en: 'Tap any real vehicle photograph to learn how it travels!',
+                ml: 'ഏതെങ്കിലും വാഹനത്തിന്റെ ചിത്രത്തിൽ തൊട്ട് അത് എങ്ങനെയാണ് സഞ്ചരിക്കുന്നതെന്ന് പഠിക്കൂ!',
               }
             : tab === 'comm'
               ? {
@@ -112,23 +112,21 @@ export const TransportCommunication: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {VEHICLES.map((v) => {
             const cat = TRANSPORT_CATEGORIES.find((c) => c.id === v.category);
-            const moving = movingVehicleId === v.id;
+            const selected = activeVehicleId === v.id;
             return (
               <button
                 key={v.id}
                 type="button"
                 onClick={() => {
                   soundEngine.playTap();
-                  setMovingVehicleId(v.id);
+                  setActiveVehicleId(v.id);
                   awardStars(1, `vehicle-${v.id}`, 5);
                 }}
-                className="clay-card bg-white p-4 text-left space-y-2.5 cursor-pointer overflow-hidden"
+                className={`clay-card bg-white p-4 text-left space-y-2.5 cursor-pointer ${
+                  selected ? 'ring-4 ring-cyan-400' : ''
+                }`}
               >
-                <div className={`rounded-2xl ${cat?.bg || 'bg-sky-50'} p-3 flex justify-center`}>
-                  <div className={moving ? 'animate-vehicle-cruise' : ''}>
-                    <VehicleSvg id={v.id} className="w-28 h-20" />
-                  </div>
-                </div>
+                <VehicleSvg id={v.id} className="w-full h-36" />
                 <div className="flex items-center justify-between gap-2">
                   <span className={`px-2.5 py-0.5 rounded-full bg-gradient-to-r ${cat?.color} text-white text-[10px] font-black`}>
                     {cat?.label[lang]}
@@ -147,33 +145,20 @@ export const TransportCommunication: React.FC = () => {
 
       {tab === 'comm' && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {COMMUNICATION_ITEMS.map((c) => {
-            const iconMap: Record<string, string> = {
-              letter: '✉️',
-              newspaper: '📰',
-              telephone: '☎️',
-              radio: '📻',
-              television: '📺',
-              mobile: '📱',
-              internet: '🌐',
-            };
-            return (
-              <div key={c.id} className="clay-card bg-white p-5 space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="w-14 h-14 rounded-2xl bg-cyan-50 border-2 border-cyan-200 flex items-center justify-center text-3xl">
-                    {iconMap[c.id]}
-                  </span>
-                  <span className="px-3 py-1 rounded-full bg-teal-100 text-teal-900 font-extrabold text-xs">
-                    #{c.order} • {c.era[lang]}
-                  </span>
-                </div>
+          {COMMUNICATION_ITEMS.map((c) => (
+            <div key={c.id} className="clay-card bg-white overflow-hidden space-y-2.5">
+              <RealPhoto srcKey={`comm-${c.id}`} alt={c.name[lang]} className="w-full h-40 rounded-none" />
+              <div className="p-4 pt-1 space-y-2">
+                <span className="inline-block px-3 py-0.5 rounded-full bg-teal-100 text-teal-900 font-extrabold text-xs">
+                  #{c.order} • {c.era[lang]}
+                </span>
                 <h2 className="font-display text-xl font-extrabold text-slate-800">{c.name[lang]}</h2>
                 <p className={`text-xs sm:text-sm text-slate-600 font-semibold ${lang === 'ml' ? 'font-ml' : ''}`}>
                   {c.description[lang]}
                 </p>
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
       )}
 
@@ -214,7 +199,7 @@ export const TransportCommunication: React.FC = () => {
                     setSortFeedback(null);
                   }}
                   disabled={done}
-                  className={`rounded-2xl border-2 p-2.5 flex flex-col items-center gap-1 cursor-pointer transition ${
+                  className={`rounded-2xl border-2 p-2.5 flex flex-col items-center gap-1.5 cursor-pointer transition ${
                     done
                       ? 'bg-emerald-50 border-emerald-400 opacity-55'
                       : selected
@@ -222,7 +207,7 @@ export const TransportCommunication: React.FC = () => {
                         : 'bg-sky-50 border-sky-200 hover:bg-sky-100'
                   }`}
                 >
-                  <VehicleSvg id={v.id} className="w-20 h-14" />
+                  <VehicleSvg id={v.id} className="w-full h-24" />
                   <span className="font-extrabold text-xs text-slate-800">{v.name[lang]}</span>
                 </button>
               );
@@ -240,12 +225,9 @@ export const TransportCommunication: React.FC = () => {
                 tabIndex={0}
                 className={`clay-card bg-gradient-to-br ${cat.color} text-white p-4 text-center cursor-pointer space-y-1`}
               >
-                <div className="text-2xl">
-                  {cat.id === 'road' ? '🛣️' : cat.id === 'rail' ? '🛤️' : cat.id === 'water' ? '🌊' : '☁️'}
-                </div>
                 <div className="font-extrabold text-sm sm:text-base">{cat.label[lang]}</div>
                 <div className="text-[11px] opacity-90">
-                  {lang === 'en' ? 'Tap or Drop Vehicle' : 'ഇവിടെ ഇടുക'}
+                  {lang === 'en' ? 'Tap or Drop Vehicle' : 'ഇവിടെ തൊടുക / ഇടുക'}
                 </div>
               </div>
             ))}

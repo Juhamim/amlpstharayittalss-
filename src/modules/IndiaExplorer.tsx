@@ -59,7 +59,7 @@ export const IndiaExplorer: React.FC = () => {
     <div className="space-y-6 pb-10">
       <div className="clay-card bg-gradient-to-r from-orange-400 via-amber-500 to-green-500 text-white p-6">
         <h1 className="font-display text-2xl sm:text-3xl font-extrabold">
-          🇮🇳 {lang === 'en' ? 'Incredible India – നമ്മുടെ ഇന്ത്യ' : 'നമ്മുടെ ഇന്ത്യ – Incredible India'}
+          🇮🇳 {lang === 'en' ? 'Incredible India' : 'നമ്മുടെ ഇന്ത്യ'}
         </h1>
         <p className={`text-amber-50 font-semibold mt-1 ${lang === 'ml' ? 'font-ml' : ''}`}>
           {lang === 'en'
@@ -69,10 +69,10 @@ export const IndiaExplorer: React.FC = () => {
 
         <div className="flex flex-wrap gap-2 mt-4">
           {[
-            { id: 'map', label: { en: '🗺️ Interactive India Map', ml: '🗺️ ഇന്ത്യൻ ഭൂപടം' } },
-            { id: 'symbols', label: { en: '🦚 National Symbols (6)', ml: '🦚 ദേശീയ ചിഹ്നങ്ങൾ' } },
-            { id: 'monuments', label: { en: '🕌 Monuments Gallery (8)', ml: '🕌 പ്രശസ്ത സ്മാരകങ്ങൾ' } },
-            { id: 'guess', label: { en: '🔍 Guess the Monument!', ml: '🔍 സ്മാരകം തിരിച്ചറിയാം!' } },
+            { id: 'map', label: { en: 'Interactive India Map', ml: '🗺️ ഇന്ത്യൻ ഭൂപടം' } },
+            { id: 'symbols', label: { en: 'National Symbols (6)', ml: '🦚 ദേശീയ ചിഹ്നങ്ങൾ' } },
+            { id: 'monuments', label: { en: 'Monuments Gallery (8)', ml: '🕌 പ്രശസ്ത സ്മാരകങ്ങൾ' } },
+            { id: 'guess', label: { en: 'Guess the Monument!', ml: '🔍 സ്മാരകം തിരിച്ചറിയാം!' } },
           ].map((btn) => (
             <button
               key={btn.id}

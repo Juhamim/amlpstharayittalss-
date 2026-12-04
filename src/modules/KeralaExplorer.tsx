@@ -48,7 +48,7 @@ export const KeralaExplorer: React.FC = () => {
       <div className="clay-card bg-gradient-to-r from-emerald-500 to-green-600 text-white p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-2xl sm:text-3xl font-extrabold">
-            🌴 {lang === 'en' ? 'Kerala Explorer – കേരളത്തെ അറിയാം' : 'കേരളത്തെ അറിയാം – Kerala Explorer'}
+            🌴 {lang === 'en' ? 'Kerala Explorer' : 'കേരളത്തെ അറിയാം'}
           </h1>
           <p className={`text-emerald-50 font-semibold mt-1 ${lang === 'ml' ? 'font-ml' : ''}`}>
             {lang === 'en'
@@ -193,7 +193,7 @@ export const KeralaExplorer: React.FC = () => {
                   </span>
                 </div>
                 <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-800">
-                  {selected.name.en} — <span className="font-ml text-emerald-700">{selected.name.ml}</span>
+                  {selected.name[lang]}
                 </h2>
                 <div className="text-xs sm:text-sm font-bold text-slate-500">
                   {lang === 'en' ? 'District HQ:' : 'ആസ്ഥാനം:'} {selected.capitalTown[lang]} • {selected.landmarkName[lang]}

@@ -23,20 +23,20 @@ const QuestionVisual: React.FC<{ q: QuizQuestion }> = ({ q }) => {
   if (!q.visualType || !q.visualId) return null;
   switch (q.visualType) {
     case 'kerala-landmark':
-      return <KeralaLandmarkSvg id={q.visualId} className="w-48 h-32 mx-auto" />;
+      return <KeralaLandmarkSvg id={q.visualId} className="w-64 h-40 mx-auto" />;
     case 'india-monument':
     case 'india-symbol':
-      return <IndiaIllustrationSvg id={q.visualId} className="w-48 h-32 mx-auto" />;
+      return <IndiaIllustrationSvg id={q.visualId} className="w-64 h-40 mx-auto" />;
     case 'helper':
-      return <HelperSvg id={q.visualId} className="w-28 h-28 mx-auto" />;
+      return <HelperSvg id={q.visualId} className="w-40 h-40 mx-auto" />;
     case 'festival':
-      return <FestivalSvg id={q.visualId} className="w-48 h-32 mx-auto" />;
+      return <FestivalSvg id={q.visualId} className="w-64 h-40 mx-auto" />;
     case 'history-artifact':
-      return <HistoryArtifactSvg id={q.visualId} className="w-28 h-28 mx-auto" />;
+      return <HistoryArtifactSvg id={q.visualId} className="w-40 h-40 mx-auto" />;
     case 'vehicle':
-      return <VehicleSvg id={q.visualId} className="w-36 h-24 mx-auto" />;
+      return <VehicleSvg id={q.visualId} className="w-56 h-36 mx-auto" />;
     case 'animal':
-      return <AnimalSvg id={q.visualId} className="w-28 h-28 mx-auto" />;
+      return <AnimalSvg id={q.visualId} className="w-44 h-36 mx-auto" />;
     default:
       return null;
   }
@@ -64,7 +64,6 @@ export const QuizArena: React.FC = () => {
         ? QUIZ_QUESTIONS
         : QUIZ_QUESTIONS.filter((q) => q.category === selectedCategory);
 
-    // Prioritize chosen difficulty, then fill remaining up to requested count
     const primary = shuffleArray(pool.filter((q) => q.difficulty === difficulty));
     const secondary = shuffleArray(pool.filter((q) => q.difficulty !== difficulty));
     const combined = [...primary, ...secondary].slice(0, questionCount);
@@ -81,7 +80,7 @@ export const QuizArena: React.FC = () => {
     if (phase !== 'playing' || !useTimer || selectedOpt !== null) return;
     if (timeLeft <= 0) {
       soundEngine.playIncorrect();
-      setSelectedOpt(-1); // Timed out gently
+      setSelectedOpt(-1);
       return;
     }
     const timerId = window.setTimeout(() => setTimeLeft((s) => s - 1), 1000);
@@ -116,21 +115,21 @@ export const QuizArena: React.FC = () => {
   };
 
   const diffLabels: Record<QuizDifficulty, { en: string; ml: string; badge: string }> = {
-    1: { en: 'Level 1: Easy Explorer', ml: 'ലെവൽ 1: ഈസി എക്സ്പ്ലോറർ', badge: '🌱' },
-    2: { en: 'Level 2: Smart Explorer', ml: 'ലെവൽ 2: സ്മാർട്ട് എക്സ്പ്ലോറർ', badge: '🌟' },
-    3: { en: 'Level 3: Super Explorer', ml: 'ലെവൽ 3: സൂപ്പർ എക്സ്പ്ലോറർ', badge: '🚀' },
+    1: { en: 'Level 1: Easy Explorer', ml: 'നിലവാരം 1: തുടക്കക്കാർ', badge: '🌱' },
+    2: { en: 'Level 2: Smart Explorer', ml: 'നിലവാരം 2: മിടുക്കന്മാർ', badge: '🌟' },
+    3: { en: 'Level 3: Super Explorer', ml: 'നിലവാരം 3: സൂപ്പർ സഞ്ചാരികൾ', badge: '🚀' },
   };
 
   return (
     <div className="space-y-6 pb-10">
-      <div className="clay-card bg-gradient-to-r from-indigo-500 to-violet-600 text-white p-6">
+      <div className="clay-card bg-gradient-to-r from-indigo-700 to-violet-700 text-white p-6">
         <h1 className="font-display text-2xl sm:text-3xl font-extrabold">
-          🧠 {lang === 'en' ? 'Social Science Quiz Arena – അറിവിന്റെ കളിക്കളം' : 'അറിവിന്റെ കളിക്കളം – Quiz Arena'}
+          🧠 {lang === 'en' ? 'Social Science Quiz Arena' : 'അറിവിന്റെ കളിക്കളം'}
         </h1>
         <p className={`text-indigo-100 font-semibold mt-1 ${lang === 'ml' ? 'font-ml' : ''}`}>
           {lang === 'en'
             ? 'Pick your favorite Social Science topic, question count & difficulty level!'
-            : 'ഇഷ്ടമുള്ള വിഷയവും ചോദ്യങ്ങളുടെ എണ്ണവും ലെവലും തിരഞ്ഞെടുത്ത് കളിക്കാം!'}
+            : 'ഇഷ്ടമുള്ള വിഷയവും ചോദ്യങ്ങളുടെ എണ്ണവും നിലവാരവും തിരഞ്ഞെടുത്ത് കളിക്കാം!'}
         </p>
       </div>
 
@@ -145,7 +144,6 @@ export const QuizArena: React.FC = () => {
           />
 
           <div className="clay-card bg-white p-5 sm:p-6 space-y-6">
-            {/* Categories */}
             <div className="space-y-2.5">
               <h2 className="font-display text-lg font-extrabold text-slate-800">
                 1. {lang === 'en' ? 'Select Category' : 'വിഷയം തിരഞ്ഞെടുക്കുക'}
@@ -164,7 +162,7 @@ export const QuizArena: React.FC = () => {
                       className={`rounded-2xl border-2 p-3.5 text-left transition cursor-pointer ${
                         active
                           ? `bg-gradient-to-br ${cat.color} text-white border-white shadow-lg scale-[1.02]`
-                          : 'bg-sky-50/70 hover:bg-sky-100 border-sky-200 text-slate-800'
+                          : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-800'
                       }`}
                     >
                       <div className="text-2xl mb-1">{cat.icon}</div>
@@ -185,15 +183,14 @@ export const QuizArena: React.FC = () => {
                 }}
                 className={`clay-btn px-4 py-2 text-xs sm:text-sm font-extrabold cursor-pointer ${
                   selectedCategory === 'all'
-                    ? 'bg-gradient-to-r from-pink-500 to-amber-500 text-white'
+                    ? 'bg-gradient-to-r from-pink-600 to-amber-600 text-white'
                     : 'bg-amber-50 text-amber-900'
                 }`}
               >
-                🌈 {lang === 'en' ? 'All Categories Mixed Mega Quiz!' : 'എല്ലാ വിഷയങ്ങളും ചേർന്ന മെഗാ ക്വിസ്!'}
+                🌈 {lang === 'en' ? 'All Categories Mixed Mega Quiz' : 'എല്ലാ വിഷയങ്ങളും ചേർന്ന മെഗാ ക്വിസ്'}
               </button>
             </div>
 
-            {/* Count, Difficulty & Timer */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
               <div className="space-y-2">
                 <h3 className="font-extrabold text-sm text-slate-700">
@@ -209,7 +206,7 @@ export const QuizArena: React.FC = () => {
                         setQuestionCount(cnt);
                       }}
                       className={`clay-btn flex-1 py-2.5 font-extrabold text-sm cursor-pointer ${
-                        questionCount === cnt ? 'bg-indigo-500 text-white' : 'bg-slate-100 text-slate-700'
+                        questionCount === cnt ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700'
                       }`}
                     >
                       {cnt}
@@ -220,7 +217,7 @@ export const QuizArena: React.FC = () => {
 
               <div className="space-y-2">
                 <h3 className="font-extrabold text-sm text-slate-700">
-                  3. {lang === 'en' ? 'Difficulty Level' : 'ലെവൽ തിരഞ്ഞെടുക്കുക'}
+                  3. {lang === 'en' ? 'Difficulty Level' : 'നിലവാരം തിരഞ്ഞെടുക്കുക'}
                 </h3>
                 <div className="flex flex-col gap-1.5">
                   {([1, 2, 3] as QuizDifficulty[]).map((lvl) => (
@@ -245,7 +242,7 @@ export const QuizArena: React.FC = () => {
 
               <div className="space-y-2">
                 <h3 className="font-extrabold text-sm text-slate-700">
-                  4. {lang === 'en' ? 'Countdown Timer' : 'ടൈമർ വേണോ?'}
+                  4. {lang === 'en' ? 'Countdown Timer' : 'സമയക്രമീകരണം'}
                 </h3>
                 <button
                   type="button"
@@ -254,7 +251,7 @@ export const QuizArena: React.FC = () => {
                     setUseTimer((v) => !v);
                   }}
                   className={`clay-btn w-full py-3 px-4 font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer ${
-                    useTimer ? 'bg-emerald-500 text-white' : 'bg-slate-200 text-slate-700'
+                    useTimer ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700'
                   }`}
                 >
                   <Timer className="w-4 h-4" />
@@ -275,10 +272,10 @@ export const QuizArena: React.FC = () => {
               <button
                 type="button"
                 onClick={startQuiz}
-                className="clay-btn bg-gradient-to-r from-emerald-400 to-green-600 text-white px-8 py-3.5 text-base sm:text-lg font-extrabold inline-flex items-center gap-2 cursor-pointer"
+                className="clay-btn bg-gradient-to-r from-emerald-600 to-green-700 text-white px-8 py-3.5 text-base sm:text-lg font-extrabold inline-flex items-center gap-2 cursor-pointer"
               >
                 <Play className="w-5 h-5 fill-white" />
-                <span>{lang === 'en' ? 'Start Quiz Adventure!' : 'ക്വിസ് തുടങ്ങാം!'}</span>
+                <span>{lang === 'en' ? 'Start Quiz Adventure' : 'ക്വിസ് തുടങ്ങാം!'}</span>
               </button>
             </div>
           </div>
@@ -309,7 +306,6 @@ export const QuizArena: React.FC = () => {
           />
 
           <div className="clay-card bg-white p-5 sm:p-7 space-y-5">
-            {/* Progress & Scoreboard Header */}
             <div className="flex flex-wrap items-center justify-between gap-3">
               <span className="px-3 py-1 rounded-full bg-indigo-100 text-indigo-900 font-extrabold text-xs">
                 {lang === 'en'
@@ -321,11 +317,11 @@ export const QuizArena: React.FC = () => {
                 {useTimer && (
                   <span
                     className={`px-3 py-1 rounded-full font-extrabold text-xs flex items-center gap-1 ${
-                      timeLeft <= 6 ? 'bg-rose-100 text-rose-800 animate-pulse' : 'bg-sky-100 text-sky-900'
+                      timeLeft <= 6 ? 'bg-rose-100 text-rose-800' : 'bg-sky-100 text-sky-900'
                     }`}
                   >
                     <Timer className="w-3.5 h-3.5" />
-                    <span>{timeLeft}s</span>
+                    <span>{timeLeft} {lang === 'ml' ? 'സെ.' : 's'}</span>
                   </span>
                 )}
                 <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs">
@@ -334,10 +330,9 @@ export const QuizArena: React.FC = () => {
               </div>
             </div>
 
-            {/* Progress Bar */}
             <div className="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-indigo-500 to-pink-500 rounded-full transition-all duration-300"
+                className="h-full bg-gradient-to-r from-indigo-600 to-pink-600 rounded-full transition-all duration-300"
                 style={{ width: `${((currentIdx + 1) / questions.length) * 100}%` }}
               />
             </div>
@@ -352,13 +347,13 @@ export const QuizArena: React.FC = () => {
               {currentQ.options.map((opt, idx) => {
                 const isCorrect = idx === currentQ.correctIndex;
                 const isPicked = selectedOpt === idx;
-                let cls = 'bg-sky-50 hover:bg-sky-100 border-sky-200 text-slate-800';
+                let cls = 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-800';
                 if (selectedOpt !== null) {
-                  if (isCorrect) cls = 'bg-emerald-500 border-emerald-600 text-white shadow-md';
-                  else if (isPicked) cls = 'bg-rose-400 border-rose-500 text-white';
+                  if (isCorrect) cls = 'bg-emerald-600 border-emerald-700 text-white shadow-md';
+                  else if (isPicked) cls = 'bg-rose-500 border-rose-600 text-white';
                   else cls = 'bg-slate-100 border-slate-200 text-slate-400';
                 }
-                const letters = ['A', 'B', 'C', 'D'];
+                const markers = lang === 'ml' ? ['1', '2', '3', '4'] : ['A', 'B', 'C', 'D'];
                 return (
                   <button
                     key={idx}
@@ -367,8 +362,8 @@ export const QuizArena: React.FC = () => {
                     onClick={() => handleOptionSelect(idx)}
                     className={`rounded-2xl border-2 p-3.5 text-left font-extrabold text-sm sm:text-base flex items-center gap-3 cursor-pointer transition ${cls}`}
                   >
-                    <span className="w-8 h-8 rounded-full bg-white/80 text-slate-800 flex items-center justify-center font-black text-xs shrink-0">
-                      {letters[idx]}
+                    <span className="w-8 h-8 rounded-full bg-white text-slate-800 flex items-center justify-center font-black text-xs shrink-0 shadow-sm">
+                      {markers[idx]}
                     </span>
                     <span className={lang === 'ml' ? 'font-ml' : ''}>{opt[lang]}</span>
                   </button>
@@ -377,7 +372,7 @@ export const QuizArena: React.FC = () => {
             </div>
 
             {selectedOpt !== null && (
-              <div className="rounded-2xl bg-amber-50 border-2 border-amber-200 p-4 space-y-3 animate-pop-in">
+              <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 space-y-3 animate-pop-in">
                 <div className="font-extrabold text-sm text-slate-800">
                   {selectedOpt === currentQ.correctIndex ? t(APP_TEXT.correctFeedback) : t(APP_TEXT.incorrectFeedback)}
                 </div>
@@ -388,7 +383,7 @@ export const QuizArena: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleNext}
-                    className="clay-btn bg-indigo-500 text-white px-5 py-2.5 text-sm font-extrabold flex items-center gap-1.5 cursor-pointer"
+                    className="clay-btn bg-indigo-600 text-white px-5 py-2.5 text-sm font-extrabold flex items-center gap-1.5 cursor-pointer"
                   >
                     <span>
                       {currentIdx + 1 >= questions.length
@@ -411,7 +406,7 @@ export const QuizArena: React.FC = () => {
       {phase === 'summary' && (
         <div className="max-w-xl mx-auto clay-card bg-white p-7 text-center space-y-5 animate-pop-in">
           <div className="w-24 h-24 rounded-full bg-amber-100 mx-auto flex items-center justify-center">
-            <Trophy className="w-12 h-12 text-amber-500" />
+            <Trophy className="w-12 h-12 text-amber-600" />
           </div>
           <h2 className="font-display text-3xl font-extrabold text-slate-800">
             🎉 {lang === 'en' ? 'Quiz Celebration!' : 'ക്വിസ് വിജയമാഘോഷിക്കാം!'}
@@ -447,7 +442,7 @@ export const QuizArena: React.FC = () => {
             <button
               type="button"
               onClick={startQuiz}
-              className="clay-btn bg-indigo-500 text-white px-6 py-2.5 text-sm font-extrabold flex items-center gap-1.5 cursor-pointer"
+              className="clay-btn bg-indigo-600 text-white px-6 py-2.5 text-sm font-extrabold flex items-center gap-1.5 cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />
               <span>{t(APP_TEXT.restartBtn)}</span>

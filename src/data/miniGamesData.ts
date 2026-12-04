@@ -84,7 +84,7 @@ export const COMPASS_CHALLENGES: CompassQuestion[] = [
     },
     explanation: {
       en: 'North (Top of the map) is where the mighty Himalayas stand!',
-      ml: 'ഭൂപടത്തിന്റെ മുകൾഭാഗമായ വടക്ക് (North) ദിശയിലാണ് ഹിമാലയം.',
+      ml: 'ഭൂപടത്തിന്റെ മുകൾഭാഗമായ വടക്ക് ദിശയിലാണ് ഹിമാലയം.',
     },
   },
   {
@@ -96,7 +96,7 @@ export const COMPASS_CHALLENGES: CompassQuestion[] = [
     },
     explanation: {
       en: 'West (Left on the map)! The Arabian Sea washes Kerala’s western coast.',
-      ml: 'പടിഞ്ഞാറ് (West) ഭാഗത്താണ് അറബിക്കടൽ!',
+      ml: 'പടിഞ്ഞാറ് ഭാഗത്താണ് അറബിക്കടൽ!',
     },
   },
   {
@@ -108,7 +108,7 @@ export const COMPASS_CHALLENGES: CompassQuestion[] = [
     },
     explanation: {
       en: 'East (Right on the map)! The Sun rises in the East.',
-      ml: 'കിഴക്ക് (East) ദിശയിലാണ് സൂര്യൻ ഉദിക്കുന്നത്!',
+      ml: 'കിഴക്ക് ദിശയിലാണ് സൂര്യൻ ഉദിക്കുന്നത്!',
     },
   },
   {
@@ -120,7 +120,7 @@ export const COMPASS_CHALLENGES: CompassQuestion[] = [
     },
     explanation: {
       en: 'South (Bottom of the map)! Thiruvananthapuram is at the southern tip of Kerala.',
-      ml: 'ഭൂപടത്തിന്റെ താഴെ ഭാഗമായ തെക്ക് (South) ദിശയിലാണവ.',
+      ml: 'ഭൂപടത്തിന്റെ താഴെ ഭാഗമായ തെക്ക് ദിശയിലാണവ.',
     },
   },
 ];

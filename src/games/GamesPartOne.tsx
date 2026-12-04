@@ -414,8 +414,8 @@ export const MonumentDetectiveGame: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
-        <div className="rounded-3xl bg-sky-50 p-4 border-2 border-sky-100">
-          <IndiaIllustrationSvg id={target.illustrationId} className="w-full h-52" />
+        <div className="rounded-2xl bg-slate-50 p-3 border border-slate-200">
+          <IndiaIllustrationSvg id={target.illustrationId} className="w-full h-56" />
         </div>
         <div className="space-y-3">
           <div className="text-xs font-black uppercase text-orange-600">
@@ -558,7 +558,7 @@ export const HelperMatchGame: React.FC = () => {
                       : 'bg-white border-slate-200 hover:bg-rose-50'
                 }`}
               >
-                <HelperSvg id={h.id} className="w-16 h-16" />
+                <HelperSvg id={h.id} className="w-full h-24" />
                 <span className="font-extrabold text-xs text-slate-800">{h.name[lang]}</span>
               </button>
             );
@@ -582,7 +582,7 @@ export const HelperMatchGame: React.FC = () => {
                     : 'bg-sky-50 border-sky-200 hover:bg-sky-100 text-slate-800'
                 }`}
               >
-                <ToolSvg id={toolOwner.id} className="w-16 h-16" />
+                <ToolSvg id={toolOwner.id} className="w-full h-24" />
                 <span className="font-extrabold text-xs text-center">{toolOwner.toolName[lang]}</span>
               </div>
             );

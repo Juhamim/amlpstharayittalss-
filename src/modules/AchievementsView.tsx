@@ -33,7 +33,7 @@ export const AchievementsView: React.FC = () => {
       <div className="clay-card bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 text-white p-6">
         <h1 className="font-display text-2xl sm:text-3xl font-extrabold flex items-center gap-2">
           <Award className="w-8 h-8" />
-          <span>{lang === 'en' ? 'My Achievements – എന്റെ നേട്ടങ്ങൾ' : 'എന്റെ നേട്ടങ്ങൾ – Achievements'}</span>
+          <span>{lang === 'en' ? 'My Achievements' : 'എന്റെ നേട്ടങ്ങൾ'}</span>
         </h1>
         <p className={`text-amber-50 font-semibold mt-1 ${lang === 'ml' ? 'font-ml' : ''}`}>
           {lang === 'en'
@@ -174,7 +174,7 @@ export const AchievementsView: React.FC = () => {
               type="button"
               onClick={() => {
                 resetProgress();
-                setNameInput('Little Champ');
+                setNameInput('കുഞ്ഞു സഞ്ചാരി');
                 setConfirmReset(false);
               }}
               className="clay-btn bg-rose-500 text-white px-3 py-1 text-xs font-extrabold cursor-pointer"

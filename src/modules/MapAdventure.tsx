@@ -159,7 +159,7 @@ export const MapAdventure: React.FC = () => {
               onClick={() => handleDirectionTap('N')}
               className="clay-btn w-16 h-16 bg-rose-500 text-white font-black flex flex-col items-center justify-center cursor-pointer"
             >
-              <span className="text-lg">N</span>
+              <span className="text-lg">{lang === 'ml' ? 'വ' : 'N'}</span>
               <span className="text-[10px]">{lang === 'en' ? 'North' : 'വടക്ക്'}</span>
             </button>
             <div />
@@ -169,7 +169,7 @@ export const MapAdventure: React.FC = () => {
               onClick={() => handleDirectionTap('W')}
               className="clay-btn w-16 h-16 bg-amber-400 text-amber-950 font-black flex flex-col items-center justify-center cursor-pointer"
             >
-              <span className="text-lg">W</span>
+              <span className="text-lg">{lang === 'ml' ? 'പ' : 'W'}</span>
               <span className="text-[10px]">{lang === 'en' ? 'West' : 'പടിഞ്ഞാറ്'}</span>
             </button>
             <div className="w-12 h-12 rounded-full bg-white border-4 border-sky-300 flex items-center justify-center text-2xl shadow">
@@ -180,7 +180,7 @@ export const MapAdventure: React.FC = () => {
               onClick={() => handleDirectionTap('E')}
               className="clay-btn w-16 h-16 bg-emerald-500 text-white font-black flex flex-col items-center justify-center cursor-pointer"
             >
-              <span className="text-lg">E</span>
+              <span className="text-lg">{lang === 'ml' ? 'കി' : 'E'}</span>
               <span className="text-[10px]">{lang === 'en' ? 'East' : 'കിഴക്ക്'}</span>
             </button>
 
@@ -190,7 +190,7 @@ export const MapAdventure: React.FC = () => {
               onClick={() => handleDirectionTap('S')}
               className="clay-btn w-16 h-16 bg-sky-500 text-white font-black flex flex-col items-center justify-center cursor-pointer"
             >
-              <span className="text-lg">S</span>
+              <span className="text-lg">{lang === 'ml' ? 'തെ' : 'S'}</span>
               <span className="text-[10px]">{lang === 'en' ? 'South' : 'തെക്ക്'}</span>
             </button>
             <div />
